@@ -1,7 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { CLIENTS, Client } from '../../data/clients.data';
 import { FormsModule } from '@angular/forms';
+import { Client } from '../../data/clients.data';
+import { ClientsService } from '../../services/clients.service';
 
 @Component({
   selector: 'app-client-create',
@@ -13,6 +14,7 @@ import { FormsModule } from '@angular/forms';
 export class ClientCreateComponent {
 
   private router = inject(Router);
+  private clientsService = inject(ClientsService);
 
   formData: Omit<Client, 'id'> = {
     name: '',
@@ -22,13 +24,7 @@ export class ClientCreateComponent {
   };
 
   save() {
-    const newId = CLIENTS.length + 1;
-
-    CLIENTS.push({
-      id: newId,
-      ...this.formData
-    });
-
+    this.clientsService.add(this.formData);
     this.router.navigate(['/clients']);
   }
 

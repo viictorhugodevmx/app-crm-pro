@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
-import { CLIENTS, Client } from '../../data/clients.data';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-
+import { Client } from '../../data/clients.data';
+import { ClientsService } from '../../services/clients.service';
 
 @Component({
   selector: 'app-clients',
@@ -13,14 +13,17 @@ import { Router } from '@angular/router';
 })
 export class ClientsComponent {
 
-  constructor(private router: Router) {}
-
-  clients: Client[] = CLIENTS;
+  private router = inject(Router);
+  private clientsService = inject(ClientsService);
 
   searchTerm = '';
   statusFilter: 'all' | 'active' | 'inactive' = 'all';
 
-  get filteredClients() {
+  get clients(): Client[] {
+    return this.clientsService.getAll();
+  }
+
+  get filteredClients(): Client[] {
     return this.clients
       .filter(client =>
         this.statusFilter === 'all'
