@@ -1,0 +1,29 @@
+@if (client && !editMode) {
+
+  <button (click)="goBack()" class="back-btn">← Volver</button>
+
+  <h2>Detalle del Cliente</h2>
+
+  <p><strong>ID:</strong> {{ client.id }}</p>
+  <p><strong>Nombre:</strong> {{ client.name }}</p>
+  <p><strong>Email:</strong> {{ client.email }}</p>
+  <p><strong>Empresa:</strong> {{ client.company }}</p>
+  <p><strong>Status:</strong> {{ client.status }}</p>
+
+  <button (click)="editMode = true" class="edit-btn">Editar</button>
+
+} @else if (client && editMode) {
+
+  <button (click)="editMode = false" class="back-btn">← Cancelar</button>
+
+  <h2>Editar Cliente</h2>
+
+  <input [(ngModel)]="client.name" />
+  <input [(ngModel)]="client.email" />
+  <input [(ngModel)]="client.company" />
+
+  <button (click)="editMode = false" class="save-btn">
+    Guardar
+  </button>
+
+}

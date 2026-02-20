@@ -1,0 +1,50 @@
+<h2>Clientes</h2>
+
+<button (click)="goToCreate()" class="create-btn">
+  + Nuevo Cliente
+</button>
+
+<div class="filters">
+
+  <input
+    type="text"
+    placeholder="Buscar por nombre o email..."
+    [(ngModel)]="searchTerm"
+  />
+
+  <select [(ngModel)]="statusFilter">
+    <option value="all">Todos</option>
+    <option value="active">Activos</option>
+    <option value="inactive">Inactivos</option>
+  </select>
+
+</div>
+
+<table class="clients-table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Email</th>
+      <th>Empresa</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (client of filteredClients; track client.id) {
+      <tr (click)="goToDetail(client.id)" class="clickable">
+        <td>{{ client.id }}</td>
+        <td>{{ client.name }}</td>
+        <td>{{ client.email }}</td>
+        <td>{{ client.company }}</td>
+        <td>
+          <span class="badge" [class.active]="client.status === 'active'"
+                               [class.inactive]="client.status === 'inactive'">
+            {{ client.status }}
+          </span>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

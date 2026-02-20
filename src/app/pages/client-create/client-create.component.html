@@ -1,0 +1,12 @@
+<h2>Nuevo Cliente</h2>
+
+<input placeholder="Nombre" [(ngModel)]="formData.name" />
+<input placeholder="Email" [(ngModel)]="formData.email" />
+<input placeholder="Empresa" [(ngModel)]="formData.company" />
+
+<select [(ngModel)]="formData.status">
+  <option value="active">Activo</option>
+  <option value="inactive">Inactivo</option>
+</select>
+
+<button (click)="save()">Guardar</button>
